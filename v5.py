@@ -39,9 +39,9 @@ def layer(items,y0,y1):
 T,SU,A=P["title"].upper(),P.get("sub","").upper(),P["artist"].upper()
 if WIDE:
     ty,BY=P["wide"]["ty"],P["wide"]["by"]
-    T1=[layer([(ty,T,"Inter-Light",96,.16,CREAM),(ty+74,SU,"Inter-Light",50,.22,CREAM),(ty+136,A,"Inter-Medium",30,.2,GOLD)],ty-110,ty+170),layer([(BY+100,"@atmostrack","Inter-Medium",36,.05,WHITE)],BY+50,BY+130)]
+    T1=[layer([(ty,T,"Inter-Light",96,.16,CREAM),(ty+74,SU,"Inter-Light",50,.22,CREAM),(ty+(136 if SU else 78),A,"Inter-Medium",30,.2,GOLD)],ty-110,ty+170),layer([(BY+100,"@atmostrack","Inter-Medium",36,.05,WHITE)],BY+50,BY+130)]
 else:
-    BY=1400; T1=[layer([(1170,T,"Inter-Light",96,.14,CREAM),(1244,SU,"Inter-Light",54,.22,CREAM),(1306,A,"Inter-Medium",32,.2,GOLD),(1500,"@atmostrack","Inter-Medium",36,.05,WHITE)],1060,1540)]
+    BY=1400; T1=[layer([(1170,T,"Inter-Light",96,.14,CREAM),(1244,SU,"Inter-Light",54,.22,CREAM),(1306 if SU else 1244,A,"Inter-Medium",32,.2,GOLD),(1500,"@atmostrack","Inter-Medium",36,.05,WHITE)],1060,1540)]
     T2=[layer([(1200,P["cta"],"Inter-Medium",62,.02,CREAM),(1290,"@atmostrack","Inter-Bold",70,.03,GOLD)],1060,1540)]; CTA=N-int(8*B*FPS)
 def text(o,Ts,k=1):
     for y0,y1,c,al in Ts:
